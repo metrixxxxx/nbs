@@ -1,0 +1,235 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@400;700;900&family=Syne:wght@400;700;800&family=Space+Mono:wght@400;700&family=Fraunces:ital,wght@0,300;0,700;1,300;1,700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+.portfolio{padding:2rem 0;}
+.section-label{font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:1.5rem;}
+.concept-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:32px;}
+.concept-row.single{grid-template-columns:1fr;}
+.tile{border-radius:12px;overflow:hidden;border:0.5px solid var(--color-border-tertiary);}
+.tile-light{background:#F7F5F0;padding:40px 32px;}
+.tile-dark{background:#111010;padding:40px 32px;}
+.tile-label{font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;margin-top:20px;}
+.tile-light .tile-label{color:#9a9690;}
+.tile-dark .tile-label{color:#555452;}
+.tile-sub{font-family:'DM Sans',sans-serif;font-size:11px;margin-top:4px;}
+.tile-light .tile-sub{color:#b0ada8;}
+.tile-dark .tile-sub{color:#3d3c3a;}
+
+/* CONCEPT 1 — Stacked weight tension */
+.c1-never{font-family:'Playfair Display',serif;font-size:52px;font-weight:400;font-style:italic;letter-spacing:-0.02em;line-height:1;}
+.c1-before{font-family:'DM Sans',sans-serif;font-size:46px;font-weight:900;letter-spacing:-0.06em;line-height:1.05;text-transform:uppercase;}
+.c1-seen{font-family:'Playfair Display',serif;font-size:64px;font-weight:700;font-style:italic;letter-spacing:-0.03em;line-height:1;}
+.c1-rule{height:2.5px;width:80%;margin:6px 0;}
+.tile-light .c1-never{color:#1a1816;}
+.tile-light .c1-before{color:#1a1816;}
+.tile-light .c1-seen{color:#1a1816;}
+.tile-light .c1-rule{background:#C8A96A;}
+.tile-dark .c1-never{color:#F0EDE8;}
+.tile-dark .c1-before{color:#F0EDE8;}
+.tile-dark .c1-seen{color:#F0EDE8;}
+.tile-dark .c1-rule{background:#C8A96A;}
+
+/* CONCEPT 1 NBS */
+.c1-nbs-n{font-family:'DM Sans',sans-serif;font-size:72px;font-weight:900;letter-spacing:-0.06em;text-transform:uppercase;line-height:1;}
+.c1-nbs-b{font-family:'Playfair Display',serif;font-size:72px;font-weight:700;font-style:italic;line-height:1;}
+.c1-nbs-s{font-family:'DM Sans',sans-serif;font-size:72px;font-weight:900;letter-spacing:-0.06em;text-transform:uppercase;line-height:1;}
+.c1-nbs-wrap{display:flex;align-items:baseline;gap:2px;}
+.c1-dot{width:10px;height:10px;border-radius:50%;background:#C8A96A;margin:0 4px;align-self:center;flex-shrink:0;}
+.tile-light .c1-nbs-n,.tile-light .c1-nbs-b,.tile-light .c1-nbs-s{color:#1a1816;}
+.tile-dark .c1-nbs-n,.tile-dark .c1-nbs-b,.tile-dark .c1-nbs-s{color:#F0EDE8;}
+
+/* CONCEPT 2 — Syne geometric all-caps */
+.c2-line1{font-family:'Syne',sans-serif;font-size:38px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;line-height:1;}
+.c2-line2{font-family:'Syne',sans-serif;font-size:38px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;line-height:1;}
+.c2-line3{font-family:'Syne',sans-serif;font-size:38px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;line-height:1;}
+.c2-bracket-l{font-family:'Syne',sans-serif;font-size:80px;font-weight:400;line-height:1;align-self:center;}
+.c2-bracket-r{font-family:'Syne',sans-serif;font-size:80px;font-weight:400;line-height:1;align-self:center;}
+.c2-wrap{display:flex;align-items:center;gap:8px;}
+.c2-lines{display:flex;flex-direction:column;gap:0px;}
+.tile-light .c2-line1{color:#1a1816;}
+.tile-light .c2-line2{color:#1a1816;}
+.tile-light .c2-line3{color:#4A7C59;}
+.tile-light .c2-bracket-l,.tile-light .c2-bracket-r{color:#CCCCCC;}
+.tile-dark .c2-line1{color:#F0EDE8;}
+.tile-dark .c2-line2{color:#F0EDE8;}
+.tile-dark .c2-line3{color:#5DCAA5;}
+.tile-dark .c2-bracket-l,.tile-dark .c2-bracket-r{color:#333330;}
+.c2-nbs{font-family:'Syne',sans-serif;font-size:82px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;}
+.tile-light .c2-nbs{color:#1a1816;}
+.tile-dark .c2-nbs{color:#F0EDE8;}
+.c2-nbs-accent{color:#4A7C59;}
+.tile-dark .c2-nbs-accent{color:#5DCAA5;}
+
+/* CONCEPT 3 — Fraunces soft serif, lowercase */
+.c3-never{font-family:'Fraunces',serif;font-size:46px;font-weight:300;font-style:italic;letter-spacing:-0.01em;line-height:1.1;}
+.c3-before{font-family:'Fraunces',serif;font-size:46px;font-weight:700;letter-spacing:-0.02em;line-height:1.1;}
+.c3-seen{font-family:'Fraunces',serif;font-size:46px;font-weight:300;font-style:italic;letter-spacing:-0.01em;line-height:1.1;}
+.c3-underline{height:1px;width:100%;margin-top:8px;}
+.tile-light .c3-never,.tile-light .c3-before,.tile-light .c3-seen{color:#1a1816;}
+.tile-light .c3-underline{background:#1a1816;}
+.tile-dark .c3-never,.tile-dark .c3-before,.tile-dark .c3-seen{color:#F0EDE8;}
+.tile-dark .c3-underline{background:#F0EDE8;}
+.c3-nbs{font-family:'Fraunces',serif;font-size:90px;font-weight:700;letter-spacing:-0.04em;line-height:1;}
+.c3-nbs-i{font-style:italic;font-weight:300;}
+.tile-light .c3-nbs{color:#1a1816;}
+.tile-dark .c3-nbs{color:#F0EDE8;}
+
+/* CONCEPT 4 — Space Mono monospaced, code-ish */
+.c4-prefix{font-family:'Space Mono',monospace;font-size:13px;color:#888;margin-bottom:6px;}
+.c4-never{font-family:'Space Mono',monospace;font-size:36px;font-weight:700;letter-spacing:-0.04em;line-height:1.1;}
+.c4-before{font-family:'Space Mono',monospace;font-size:36px;font-weight:700;letter-spacing:-0.04em;line-height:1.1;}
+.c4-seen{font-family:'Space Mono',monospace;font-size:36px;font-weight:700;letter-spacing:-0.04em;line-height:1.1;}
+.tile-light .c4-never{color:#1a1816;}
+.tile-light .c4-before{color:#D85A30;}
+.tile-light .c4-seen{color:#1a1816;}
+.tile-dark .c4-never{color:#F0EDE8;}
+.tile-dark .c4-before{color:#F09595;}
+.tile-dark .c4-seen{color:#F0EDE8;}
+.c4-cursor{display:inline-block;width:3px;height:36px;vertical-align:middle;margin-left:3px;background:#D85A30;}
+.tile-dark .c4-cursor{background:#F09595;}
+.c4-nbs-wrap{display:flex;flex-direction:column;gap:2px;}
+.c4-nbs-label{font-family:'Space Mono',monospace;font-size:11px;color:#888;letter-spacing:0.08em;}
+.c4-nbs{font-family:'Space Mono',monospace;font-size:80px;font-weight:700;letter-spacing:-0.06em;line-height:1;}
+.tile-light .c4-nbs{color:#1a1816;}
+.tile-dark .c4-nbs{color:#F0EDE8;}
+.c4-nbs-accent{color:#D85A30;}
+.tile-dark .c4-nbs-accent{color:#F09595;}
+
+/* CONCEPT 5 — Oversized single-word stagger */
+.c5-wrap{display:flex;flex-direction:column;gap:0;}
+.c5-never{font-family:'DM Sans',sans-serif;font-size:34px;font-weight:900;text-transform:uppercase;letter-spacing:-0.03em;line-height:1;padding-left:0px;}
+.c5-before{font-family:'DM Sans',sans-serif;font-size:34px;font-weight:900;text-transform:uppercase;letter-spacing:-0.03em;line-height:1;padding-left:40px;}
+.c5-seen{font-family:'DM Sans',sans-serif;font-size:68px;font-weight:400;text-transform:uppercase;letter-spacing:-0.04em;line-height:0.9;padding-left:0px;}
+.c5-rule-v{width:2px;height:80px;margin:0 0 8px 0;}
+.tile-light .c5-never,.tile-light .c5-before{color:#888780;}
+.tile-light .c5-seen{color:#1a1816;}
+.tile-light .c5-rule-v{background:#1a1816;}
+.tile-dark .c5-never,.tile-dark .c5-before{color:#555452;}
+.tile-dark .c5-seen{color:#F0EDE8;}
+.tile-dark .c5-rule-v{background:#F0EDE8;}
+.c5-nbs{font-family:'DM Sans',sans-serif;font-size:100px;font-weight:900;text-transform:uppercase;letter-spacing:-0.06em;line-height:1;}
+.tile-light .c5-nbs{color:#1a1816;}
+.tile-dark .c5-nbs{color:#F0EDE8;}
+.c5-tagline{font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;margin-top:4px;}
+.tile-light .c5-tagline{color:#9a9690;}
+.tile-dark .c5-tagline{color:#4a4946;}
+</style>
+
+<div class="portfolio">
+  <p class="section-label">Never Before Seen — Logo portfolio &nbsp;·&nbsp; 5 concepts &nbsp;·&nbsp; Light + dark</p>
+
+  <p class="section-label" style="margin-top:0;margin-bottom:8px;font-size:10px;opacity:.7;">01 — Weight tension (serif italic + black sans)</p>
+  <div class="concept-row" style="margin-bottom:12px;">
+    <div class="tile">
+      <div class="tile-light">
+        <div class="c1-never">Never</div>
+        <div class="c1-before">Before</div>
+        <div class="c1-rule"></div>
+        <div class="c1-seen">Seen</div>
+        <div class="tile-label">Wordmark · light</div>
+      </div>
+    </div>
+    <div class="tile">
+      <div class="tile-dark">
+        <div class="c1-nbs-wrap">
+          <span class="c1-nbs-n">N</span><span class="c1-nbs-b">B</span><div class="c1-dot"></div><span class="c1-nbs-s">S</span>
+        </div>
+        <div class="tile-label">Shortform · dark</div>
+        <div class="tile-sub">Italic B breaks the block cadence</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-label" style="margin-bottom:8px;font-size:10px;opacity:.7;">02 — Syne geometric (bracketed, accent third word)</p>
+  <div class="concept-row" style="margin-bottom:12px;">
+    <div class="tile">
+      <div class="tile-light">
+        <div class="c2-wrap">
+          <span class="c2-bracket-l">[</span>
+          <div class="c2-lines">
+            <div class="c2-line1">Never</div>
+            <div class="c2-line2">Before</div>
+            <div class="c2-line3">Seen</div>
+          </div>
+          <span class="c2-bracket-r">]</span>
+        </div>
+        <div class="tile-label">Wordmark · light</div>
+      </div>
+    </div>
+    <div class="tile">
+      <div class="tile-dark">
+        <div class="c2-nbs">N<span class="c2-nbs-accent">B</span>S</div>
+        <div class="tile-label">Shortform · dark</div>
+        <div class="tile-sub">B takes the accent colour</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-label" style="margin-bottom:8px;font-size:10px;opacity:.7;">03 — Fraunces (optically quirky soft serif, weight contrast)</p>
+  <div class="concept-row" style="margin-bottom:12px;">
+    <div class="tile">
+      <div class="tile-light">
+        <div class="c3-never">never</div>
+        <div class="c3-before">before</div>
+        <div class="c3-seen">seen.</div>
+        <div class="c3-underline"></div>
+        <div class="tile-label">Wordmark · light</div>
+        <div class="tile-sub">Lowercase — approachable, boutique</div>
+      </div>
+    </div>
+    <div class="tile">
+      <div class="tile-dark">
+        <div class="c3-nbs">n<span class="c3-nbs-i">b</span>s</div>
+        <div class="tile-label">Shortform · dark</div>
+        <div class="tile-sub">Italic b = the off-beat note</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-label" style="margin-bottom:8px;font-size:10px;opacity:.7;">04 — Space Mono (monospaced, "Before" as accent word)</p>
+  <div class="concept-row" style="margin-bottom:12px;">
+    <div class="tile">
+      <div class="tile-light">
+        <div class="c4-prefix">studio_</div>
+        <div class="c4-never">Never</div>
+        <div class="c4-before">Before</div>
+        <div class="c4-seen">Seen<span class="c4-cursor"></span></div>
+        <div class="tile-label">Wordmark · light</div>
+        <div class="tile-sub">Typewriter energy, cursor punctuation</div>
+      </div>
+    </div>
+    <div class="tile">
+      <div class="tile-dark">
+        <div class="c4-nbs-wrap">
+          <div class="c4-nbs-label">init_</div>
+          <div class="c4-nbs">N<span class="c4-nbs-accent">B</span>S</div>
+        </div>
+        <div class="tile-label">Shortform · dark</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-label" style="margin-bottom:8px;font-size:10px;opacity:.7;">05 — Stagger hierarchy ("Seen" dominant, others recede)</p>
+  <div class="concept-row" style="margin-bottom:4px;">
+    <div class="tile">
+      <div class="tile-light">
+        <div class="c5-rule-v"></div>
+        <div class="c5-wrap">
+          <div class="c5-never">Never</div>
+          <div class="c5-before">Before</div>
+          <div class="c5-seen">Seen</div>
+        </div>
+        <div class="tile-label">Wordmark · light</div>
+        <div class="tile-sub">"Seen" at 2× scale — the punchline</div>
+      </div>
+    </div>
+    <div class="tile">
+      <div class="tile-dark">
+        <div class="c5-nbs">NBS</div>
+        <div class="c5-tagline">Never Before Seen</div>
+        <div class="tile-label">Shortform · dark</div>
+      </div>
+    </div>
+  </div>
+</div>
